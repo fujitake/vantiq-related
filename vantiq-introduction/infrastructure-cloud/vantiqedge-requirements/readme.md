@@ -42,7 +42,7 @@ Vantiq Edge の起動に Vantiq ライセンスが必要になります。
 ### Docker 環境
 
 Vantiq Edge を動かすには Docker 環境が必要になります。  
-また、 support@vantiq.com に quay.io のコンテナリポジトリ quay.io/vantiq/vantiq-edge へのアクセス権を持つロボットアカウントの払い出しを依頼する必要になります。
+また、 support@vantiq.com に quay.io のコンテナリポジトリ quay.io/vantiq/vantiq-edge へのアクセス権を持つロボットアカウントの払い出しを依頼する必要があります。
 
 ## ARM プロセッサーについて
 
