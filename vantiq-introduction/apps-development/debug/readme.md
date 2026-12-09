@@ -45,6 +45,7 @@ return event
 
 - [デバッグアプリの実装サンプル（Vantiq 1.34）](./data/debug_1.34.zip)
 - [デバッグアプリの実装サンプル（Vantiq 1.37）](./data/debug_1.37.zip)
+- [デバッグアプリの実装サンプル（Vantiq 1.45）](./data/debug_1.45.zip)
 
 ## 送信されるデータ
 
