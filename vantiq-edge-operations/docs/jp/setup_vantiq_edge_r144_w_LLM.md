@@ -1,4 +1,4 @@
-# Vantiq Edge(R1.44以降)のインストールと大規模言語モデル関連機能の設定ガイド
+# Vantiq Edge(R1.44)のインストールと大規模言語モデル関連機能の設定ガイド
 
 # はじめに
 
@@ -59,7 +59,7 @@ services:
 
   vantiq_edge:
     container_name: vantiq_edge_server
-    image: quay.io/vantiq/vantiq-edge:1.xx.x
+    image: quay.io/vantiq/vantiq-edge:1.xx.xx
     depends_on:
       - vantiq_edge_netns
       - vantiq_edge_mongo
@@ -88,7 +88,7 @@ services:
 
   vantiq_ai_assistant:
     container_name: vantiq_ai_assistant
-    image: quay.io/vantiq/ai-assistant:1.xx.x
+    image: quay.io/vantiq/ai-assistant:1.xx.xx
     depends_on:
       - vantiq_edge_netns
     restart: unless-stopped
@@ -99,7 +99,7 @@ services:
 
 #  vantiq_genai_flow_service:
 #    container_name: vantiq_genai_flow_service
-#    image: quay.io/vantiq/genaiflowservice:1.xx.x
+#    image: quay.io/vantiq/genaiflowservice:1.xx.xx
 #    depends_on:
 #      - vantiq_edge_netns
 #    restart: unless-stopped

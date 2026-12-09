@@ -30,7 +30,7 @@ App Builder を用いて、アプリケーションを作成していきます�
 
 ### プロジェクトファイル
 
-- [LLM（SubmitPrompt VAIL）の実装サンプル（Vantiq 1.37）](./../data/llm_submitprompt-vail_1.37.zip)
+- [LLM（SubmitPrompt Procedure）の実装サンプル（Vantiq 1.37）](./../data/llm_submitprompt-procedure_1.37.zip)
 
 ## ワークショップの手順
 

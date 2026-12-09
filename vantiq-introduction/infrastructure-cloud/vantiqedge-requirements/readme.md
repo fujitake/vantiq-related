@@ -9,7 +9,6 @@ Vantiq Edge をインストールするにあたり必要となる要件を解�
     - [ソフトウェアの要件](#ソフトウェアの要件)
     - [Docker 環境](#docker-環境)
   - [ARM プロセッサーについて](#arm-プロセッサーについて)
-    - [Vantiq Edge を動かせない理由](#vantiq-edge-を動かせない理由)
   - [参考情報](#参考情報)
 
 ## 前提条件
@@ -27,8 +26,8 @@ Vantiq Edge の起動に Vantiq ライセンスが必要になります。
 ### ハードウェアの最小要件
 
 - 64ビットx86プロセッサ
-- 2GBのメインメモリー
-- 16 GBのストレージ（MongoDB用）
+- 16GBのメインメモリー
+- 64GBの空きストレージ
 
 ### ソフトウェアの要件
 
@@ -36,29 +35,29 @@ Vantiq Edge の起動に Vantiq ライセンスが必要になります。
 - 最近のバージョンのLinux（UbuntuまたはMacOSを含む）、またはWindows
   - ハードウェア仮想化技術が有効であること(Windows)
 - 管理者権限へのアクセス
+- MongoDB のバージョンは、Vantiq Edge のバージョンに合わせて以下のような制約あり
+  - R1.44以前：4.2以前のバージョンをサポート
+  - R1.45以降：4.2 ～ 7.0 まで動作可能だが、7.0の利用を推奨
 
 ### Docker 環境
 
 Vantiq Edge を動かすには Docker 環境が必要になります。  
-また、 support@vantiq.com に quay.io の ID を登録を依頼し、コンテナリポジトリ quay.io/vantiq/vantiq-edge へにアクセス権が必要になります。
+また、 support@vantiq.com に quay.io のコンテナリポジトリ quay.io/vantiq/vantiq-edge へのアクセス権を持つロボットアカウントの払い出しを依頼する必要になります。
 
 ## ARM プロセッサーについて
 
-ARM プロセッサーでは Vantiq Edge を動かすことはできません。（Vantiq Edge r1.37 時点）
+Vantiq Edge R1.45 から ARM プロセッサーの環境でも Vantiq Edge を実行可能になりました。  
+ただし、ARM プロセッサーのバージョンによって以下のような制約ががあります。  
 
-> **補足**  
-> MacOS M1 も ARM 系プロセッサのため、 Vantiq Edge を動かすことはできません。
+### ARMv8.2 以降の場合
 
-### Vantiq Edge を動かせない理由
+- Vantiq Edge の全ての機能がサポートされています。
+- MongoDBのバージョン 5.0 以降の arm64 向けバイナリでは、ARMv8.2 以降（ARMv9 含む）のマイクロアーキテクチャを必要とします。
 
-#### Docker 環境の場合
+### ARMv8.0 の場合
 
-- Vantiq Edge の Docker コンテナが ARM に対応していないため、 Docker 環境では Vantiq Edge の起動はできません。
-
-#### 非 Docker 環境の場合
-
-- MongoDB 4.2 が Ubuntu 18.04 LTS までにしか対応していないため、最新の Ubuntu で MongoDB の環境が構築できません。
-- Ubuntu 18.04 LTS は、2023年5月31日でサポートが終了しているため、古い Ubuntu の利用は推奨できません。
+- Vantiq Edge サーバーとMongoDB 4.4.18のみがサポートされています。
+- GenAI Flow Service、Video Assistant、およびUnstructured APIは、ARMv8.2 以降でのみサポートされています。
 
 ## 参考情報
 

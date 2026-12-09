@@ -36,11 +36,11 @@ Vantiq の基本的な扱い方を解説しています。
 
 |必須|ワークショップ|前提となるワークショップ|対応バージョン|
 |:-:|-|-|-|
-|◯|[ボックスソーター（Short ver）](./apps-development/boxsorter/short/readme.md)|なし|r1.42 ~ r1.43.4|
-|◯|[ボックスソーター（REST API）](./apps-development/boxsorter/rest-api/readme.md)|なし|r1.39 ~ r1.41|
-|◯|[ボックスソーター（Transformation）](./apps-development/boxsorter/transform/readme.md)|ボックスソーター（REST API）|r1.39 ~ r1.41|
-|◯|[ボックスソーター（MQTT）](./apps-development/boxsorter/mqtt/readme.md)|ボックスソーター（Transformation）|r1.39 ~ r1.40|
-|◯|[VAIL 入門（基礎）](./apps-development/vail-introductory/vail_basic/vail_basic.md)|なし|r1.39 ~ r1.40|
+|◯|[ボックスソーター（Short ver）](./apps-development/boxsorter/short/readme.md)|なし|r1.42 ~ r1.45|
+|◯|[ボックスソーター（REST API）](./apps-development/boxsorter/rest-api/readme.md)|なし|r1.39 ~ r1.45|
+|◯|[ボックスソーター（Transformation）](./apps-development/boxsorter/transform/readme.md)|ボックスソーター（REST API）|r1.39 ~ r1.45|
+|◯|[ボックスソーター（MQTT）](./apps-development/boxsorter/mqtt/readme.md)|ボックスソーター（Transformation）|r1.39 ~ r1.45|
+|◯|[VAIL 入門（基礎）](./apps-development/vail-introductory/vail_basic/vail_basic.md)|なし|r1.39 ~ r1.45|
 |◯|[主要な Activity Pattern の紹介](./apps-development/vantiq-basic/major-activity-pattern/readme.md)|なし|-|
 
 > **必須の解説**  
@@ -58,19 +58,19 @@ Vantiq の基本的な扱い方を解説しています。
 
 |必須|ワークショップ|前提となるワークショップ|対応バージョン|
 |:-:|-|-|-|
-|◯|[ボックスソーター（CachedEnrich）](./apps-development/boxsorter/cachedenrich/readme.md)|ボックスソーター（MQTT）|~ r1.39|
-|✕|[ボックスソーター（MQTTX）](./apps-development/boxsorter/mqttx/readme.md)|ボックスソーター（MQTT）|~ r1.39|
-|◯|[ボックスソーター（SaveToType)](./apps-development/boxsorter/savetype/readme.md)|ボックスソーター（MQTT）|~ r1.39|
-|◯|[VAIL 入門（Type の操作）](./apps-development/vail-introductory/vail_type/vail_type.md)|VAIL 入門（基礎）|
-|◯|[VAIL 入門（外部へのデータ送信）](./apps-development/vail-introductory/vail_data/vail_data.md)|VAIL 入門（基礎）|
-|△|[ボックスソーター（Unwind）](./apps-development/boxsorter/unwind/readme.md)|ボックスソーター（MQTT）|~ r1.39|
-|△|[デバッグ方法](./apps-development/debug/readme.md)|なし|~ r1.39|
+|◯|[ボックスソーター（CachedEnrich）](./apps-development/boxsorter/cachedenrich/readme.md)|ボックスソーター（MQTT）|~ r1.45|
+|✕|[ボックスソーター（MQTTX）](./apps-development/boxsorter/mqttx/readme.md)|ボックスソーター（MQTT）|~ r1.45|
+|◯|[ボックスソーター（SaveToType)](./apps-development/boxsorter/savetype/readme.md)|ボックスソーター（MQTT）|~ r1.45|
+|◯|[VAIL 入門（Type の操作）](./apps-development/vail-introductory/vail_type/vail_type.md)|VAIL 入門（基礎）||
+|◯|[VAIL 入門（外部へのデータ送信）](./apps-development/vail-introductory/vail_data/vail_data.md)|VAIL 入門（基礎）||
+|△|[ボックスソーター（Unwind）](./apps-development/boxsorter/unwind/readme.md)|ボックスソーター（MQTT）|~ r1.45|
+|△|[デバッグ方法](./apps-development/debug/readme.md)|なし|~ r1.45|
 |△|[Vantiqの基本要素のおさらい](./apps-development/vantiq-basic/basic-resources/readme.md)||
-|△|[LLM（SubmitPrompt Activity）](./apps-development/llm/submitprompt-activity/readme.md)|なし|r1.39 ~ r1.40|
-|△|[LLM（SubmitPrompt Procedure）](./apps-development/llm/submitprompt-procedure/readme.md)|LLM（SubmitPrompt Activity）|r1.39 ~ r1.40|
-|△|[LLM（AccumulateState Activity）](./apps-development/llm/accumulatestate-activity/readme.md)|LLM（SubmitPrompt Procedure）|~ r1.39|
-|△|[ボックスソーター（Vantiq REST API・Topic）](./apps-development/boxsorter/vantiq-restapi-topic/readme.md)|ボックスソーター（REST API）|~ r1.39|
-|△|[ボックスソーター（Vantiq REST API・Type）](./apps-development/boxsorter/vantiq-restapi-type/readme.md)|ボックスソーター（REST API）|~ r1.39|
+|△|[LLM（SubmitPrompt Activity）](./apps-development/llm/submitprompt-activity/readme.md)|なし|r1.39 ~ r1.45|
+|△|[LLM（SubmitPrompt Procedure）](./apps-development/llm/submitprompt-procedure/readme.md)|LLM（SubmitPrompt Activity）|r1.39 ~ r1.45|
+|△|[LLM（AccumulateState Activity）](./apps-development/llm/accumulatestate-activity/readme.md)|LLM（SubmitPrompt Procedure）|~ r1.45|
+|△|[ボックスソーター（Vantiq REST API・Topic）](./apps-development/boxsorter/vantiq-restapi-topic/readme.md)|ボックスソーター（REST API）|~ r1.45|
+|△|[ボックスソーター（Vantiq REST API・Type）](./apps-development/boxsorter/vantiq-restapi-type/readme.md)|ボックスソーター（REST API）|~ r1.45|
 
 > **必須の解説**  
 > ◯：必ず実施していただくことを推奨しています。  
@@ -123,11 +123,11 @@ It is recommended to follow the steps in order from the top of the table.
 
 |Required|Workshop|Prerequisites|Supported Version|
 |:-:|-|-|-|
-|Yes|[Box Sorter (Short ver)](./apps-development/boxsorter/short/readme_en.md)|None|r1.42 ~ r1.43.4|
-|Yes|[Box Sorter (REST API)](./apps-development/boxsorter/rest-api/readme.md)|None|r1.39 ~ r1.41|
-|Yes|[Box Sorter (Transformation)](./apps-development/boxsorter/transform/readme.md)|Box Sorter (REST API)|r1.39 ~ r1.41|
-|Yes|[Box Sorter (MQTT)](./apps-development/boxsorter/mqtt/readme.md)|Box Sorter (Transformation)|r1.39 ~ r1.40|
-|Yes|[Introduction to VAIL (Basic)](./apps-development/vail-introductory/vail_basic/vail_basic.md)|None|r1.39 ~ r1.40|
+|Yes|[Box Sorter (Short ver)](./apps-development/boxsorter/short/readme_en.md)|None|r1.42 ~ r1.45|
+|Yes|[Box Sorter (REST API)](./apps-development/boxsorter/rest-api/readme.md)|None|r1.39 ~ r1.45|
+|Yes|[Box Sorter (Transformation)](./apps-development/boxsorter/transform/readme.md)|Box Sorter (REST API)|r1.39 ~ r1.45|
+|Yes|[Box Sorter (MQTT)](./apps-development/boxsorter/mqtt/readme.md)|Box Sorter (Transformation)|r1.39 ~ r1.45|
+|Yes|[Introduction to VAIL (Basic)](./apps-development/vail-introductory/vail_basic/vail_basic.md)|None|r1.39 ~ r1.45|
 |Yes|[Introduction to Major Activity Patterns](./apps-development/vantiq-basic/major-activity-pattern/readme_en.md)|None|-|
 
 > **Explanation of "Required"**  
@@ -145,19 +145,19 @@ It is recommended to follow the steps in order from the top of the table.
 
 |Required|Workshop|Prerequisites|Supported Version|
 |:-:|-|-|-|
-|Yes|[Box Sorter (CachedEnrich)](./apps-development/boxsorter/cachedenrich/readme.md)|Box Sorter (MQTT)|~ r1.39|
-|No|[Box Sorter (MQTTX)](./apps-development/boxsorter/mqttx/readme.md)|Box Sorter (MQTT)|~ r1.39|
-|Yes|[Box Sorter (SaveToType)](./apps-development/boxsorter/savetype/readme.md)|Box Sorter (MQTT)|~ r1.39|
-|Yes|[Introduction to VAIL (Type Operations)](./apps-development/vail-introductory/vail_type/vail_type.md)|Introduction to VAIL (Basic)|
-|Yes|[Introduction to VAIL (Sending Data Externally)](./apps-development/vail-introductory/vail_data/vail_data.md)|Introduction to VAIL (Basic)|
-|Neither|[Box Sorter (Unwind)](./apps-development/boxsorter/unwind/readme.md)|Box Sorter (MQTT)|~ r1.39|
-|Neither|[Debugging Methods](./apps-development/debug/readme.md)|None|~ r1.39|
+|Yes|[Box Sorter (CachedEnrich)](./apps-development/boxsorter/cachedenrich/readme.md)|Box Sorter (MQTT)|~ r1.45|
+|No|[Box Sorter (MQTTX)](./apps-development/boxsorter/mqttx/readme.md)|Box Sorter (MQTT)|~ r1.45|
+|Yes|[Box Sorter (SaveToType)](./apps-development/boxsorter/savetype/readme.md)|Box Sorter (MQTT)|~ r1.45|
+|Yes|[Introduction to VAIL (Type Operations)](./apps-development/vail-introductory/vail_type/vail_type.md)|Introduction to VAIL (Basic)||
+|Yes|[Introduction to VAIL (Sending Data Externally)](./apps-development/vail-introductory/vail_data/vail_data.md)|Introduction to VAIL (Basic)||
+|Neither|[Box Sorter (Unwind)](./apps-development/boxsorter/unwind/readme.md)|Box Sorter (MQTT)|~ r1.45|
+|Neither|[Debugging Methods](./apps-development/debug/readme.md)|None|~ r1.45|
 |Neither|[Review of Vantiq's Basic Elements](./apps-development/vantiq-basic/basic-resources/readme.md)||
-|Neither|[LLM (SubmitPrompt Activity)](./apps-development/llm/submitprompt-activity/readme.md)|None|r1.39 ~ r1.40|
-|Neither|[LLM (SubmitPrompt Procedure)](./apps-development/llm/submitprompt-procedure/readme.md)|LLM (SubmitPrompt Activity)|r1.39 ~ r1.40|
-|Neither|[LLM (AccumulateState Activity)](./apps-development/llm/accumulatestate-activity/readme.md)|LLM (SubmitPrompt Procedure)|~ r1.39|
-|Neither|[Box Sorter (Vantiq REST API - Topic)](./apps-development/boxsorter/vantiq-restapi-topic/readme.md)|Box Sorter (REST API)|~ r1.39|
-|Neither|[Box Sorter (Vantiq REST API - Type)](./apps-development/boxsorter/vantiq-restapi-type/readme.md)|Box Sorter (REST API)|~ r1.39|
+|Neither|[LLM (SubmitPrompt Activity)](./apps-development/llm/submitprompt-activity/readme.md)|None|r1.39 ~ r1.45|
+|Neither|[LLM (SubmitPrompt Procedure)](./apps-development/llm/submitprompt-procedure/readme.md)|LLM (SubmitPrompt Activity)|r1.39 ~ r1.45|
+|Neither|[LLM (AccumulateState Activity)](./apps-development/llm/accumulatestate-activity/readme.md)|LLM (SubmitPrompt Procedure)|~ r1.45|
+|Neither|[Box Sorter (Vantiq REST API - Topic)](./apps-development/boxsorter/vantiq-restapi-topic/readme.md)|Box Sorter (REST API)|~ r1.45|
+|Neither|[Box Sorter (Vantiq REST API - Type)](./apps-development/boxsorter/vantiq-restapi-type/readme.md)|Box Sorter (REST API)|~ r1.45|
 
 > **Explanation of "Required"**  
 > Yes: Completion is strongly recommended.  
