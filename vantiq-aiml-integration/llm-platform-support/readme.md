@@ -64,7 +64,7 @@ LLMsの一覧が表示されます。「新規」をクリックし、新しいL
 
    ![CreateEmbeddingLLM_01](./imgs/create_new_embeddingllm_01.png)
 
-1. Model Name を選択します。Embedding LLM の既定のモデルは、OpenAI の [text-embedding-ada-002モデル](https://platform.openai.com/docs/models/embeddings)と、HuggingFace の[Sentence Transformers モデル](https://www.sbert.net/docs/pretrained_models.html#model-overview)となります。ここでは`text-embedding-ada-002` を選択します。既定のモデルを使用する場合、Vector Size・Dinstance Functionは設定不要です。
+1. Model Name を選択します。Embedding LLM の既定のモデルは、OpenAI の [text-embedding-ada-002モデル](https://platform.openai.com/docs/models/embeddings)と、HuggingFace の[Sentence Transformers モデル](https://www.sbert.net/docs/pretrained_models.html#model-overview)となります。ここでは`text-embedding-ada-002` を選択します。既定のモデルを使用する場合、Vector Size・Distance Functionは設定不要です。
 
    ![CreateEmbeddingLLM_02](./imgs/create_new_embeddingllm_02.png)
 
@@ -90,7 +90,7 @@ LLMsの一覧が表示されます。「新規」をクリックし、新しいL
 
 ### Semantic Index Entry の作成
 
-Semantic Indexに追加のコンテクストを提供するために、Semantic Index Entryを作成します。
+Semantic Indexに追加のコンテキストを提供するために、Semantic Index Entryを作成します。
 
 1. Semantic Indexの一覧から、Entryを追加するSemantic Indexを選択します。
 
@@ -104,13 +104,13 @@ Semantic Indexに追加のコンテクストを提供するために、Semantic 
 
    ![CreateSemanticIndexEntry_03](./imgs/create_new_entry_03.png)
 
-2. Entry Typeは `Upload`, `Remote`, `Resource`, `Embedded` から選択可能です。ここでは、`Upload` を選択し、ファイルをアップロードします。ここでは、gpt-3.5-turboが持っていない情報をコンテキストに追加するため、2023年の[日本国内の裁判の判例](https://www.courts.go.jp/app/hanrei_jp/search1?reload=1)をアップロードします。[アップロードファイル](./conf/092381_hanrei.pdf)
+1. Entry Typeは `Upload`, `Remote`, `Resource`, `Embedded` から選択可能です。ここでは、`Upload` を選択し、ファイルをアップロードします。ここでは、gpt-3.5-turboが持っていない情報をコンテキストに追加するため、2023年の[日本国内の裁判の判例](https://www.courts.go.jp/app/hanrei_jp/search1?reload=1)をアップロードします。[アップロードファイル](./conf/092381_hanrei.pdf)
 
-   ![CreateSemanticIndexEntry_04](./imgs/create_new_entry_05.png)
+   ![CreateSemanticIndexEntry_05](./imgs/create_new_entry_05.png)
 
-1．正常にアップロードされました。
+1. 正常にアップロードされました。
 
-   ![CreateSemanticIndexEntry_05](./imgs/create_new_entry_06.png)
+   ![CreateSemanticIndexEntry_06](./imgs/create_new_entry_06.png)
 
 > [!NOTE]
 > ここでは、IDE上で一つずつSemantic Index Entryを作成していますが、[Semantic Index へのEntry追加方法](/vantiq-aiml-integration/load-semantic-index-entry/readme.md) を参照することで、CLIを使用して一括でSemantic Index Entryを作成することも可能です。
