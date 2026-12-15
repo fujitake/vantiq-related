@@ -26,8 +26,7 @@ Vantiq r1.37以降では、大規模言語モデル (LLM) との対話をプラ�
 ## LLMs の作成
 
 > [!NOTE]
-> あらかじめ、 [管理] > [Advanced] > [Secrets] で OpenAI API の API Key を作成しておきます。  
-> 使用したいモデルの利用条件を満たした OpenAI API Key を手配して下さい。
+> あらかじめ OpenAI のサイトで使用したいモデルの利用条件を満たした API Key を発行し、Vantiq の [管理] > [Advanced] > [Secrets] に登録しておきます。
 
 > [!NOTE]
 > この文書では、 Vantiq で事前に構成済みの既定のモデルを使用します。  
