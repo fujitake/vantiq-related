@@ -13,6 +13,7 @@
   - [MongoDBをバックアップ・リストアしたい](#mongodbをバックアップリストアしたい)
   - [Qdrantをバックアップ・リストアしたい](#semanticindexqdrant-collectionをバックアップリストアしたい)
   - [VantiqEdge R1.42アップグレードの追加手順](#vantiqedge-r142アップグレードの追加手順)
+  - [VantiqEdge R1.45アップグレードの追加手順](#vantiqedge-r145アップグレードの追加手順)
 
 # トラブルシューティング過去事例
 
@@ -248,4 +249,67 @@ $ docker stop vantiq_edge_server
 $ ./upgrade.sh
 ```
 
-`Migration complete.`のメッセージが出力されれば完了となりますので、[バージョンアップ手順](update_vantiq_edge_version.md#マイナーバージョンアップ)に戻って下さい。
+`Migration complete.`のメッセージが出力されれば完了となりますので、[バージョンアップ手順](update_vantiq_edge_version.md#マイナーバージョンアップ)に戻って下さい。  
+
+## VantiqEdge R1.45アップグレードの追加手順
+Vantiq Edgeを1.44から1.45にアップグレードする場合、コンテナ構成の変更やMongoDBのバージョンアップ（bitnami 4.2 ⇒ official 7.0）が必要です。  
+MongoDBは以下の理由により、インプレースでイメージの切り替えをすることができません。  
+  - MongoDBは直前のメジャーリリースで作成されたデータファイルしか読み込めない。  
+  - bitnamiイメージが独自のデータレイアウトやファイル所有権設定を採用している。  
+
+したがってアップグレードを行うには、MongoDBの既存データをダンプし、新しいボリュームへリストアする必要があります。  
+
+### 1. Vantiq Edgeサーバーの停止
+Vantiq Edgeサーバーを停止し、MongoDBへのアクセスを抑止します。  
+```
+$ docker compose stop vantiq_edge
+```
+
+### 2. MongoDBのダンプ
+以下のコマンドを実行し、MongoDBのダンプファイルを作成します。  
+```
+$ docker exec vantiq_edge_mongo mongodump -u root -p ars --authenticationDatabase admin -d ars02 --gzip --archive=/tmp/ars02.archive.gz
+```
+ダンプファイルが作成されたら、ファイルをコンテナ上からコンテナホスト環境へ移動します。  
+```
+$ docker cp vantiq_edge_mongo:/tmp/ars02.archive.gz .
+```
+
+### 3. Vantiq Edgeスタックの停止
+Vantiq Edge関連コンテナを全て停止します。  
+```
+$ docker compose down
+```
+
+### 4. 設定の更新
+[1.45の新規インストール手順](setup_vantiq_edge_r145_w_LLM.md) を参考に設定ファイル（compose.yaml）を更新し、MongoDB初期設定スクリプトファイル（config/mongo-init.js）を作成します。※  
+***※ 設定ファイル（compose.yaml）のMongoDBデータ用ボリュームは、新しいボリュームを使用するように既存ボリュームと異なる名前に変更してください（例: `vantiq_edge_data_v7:/data/db`）***  
+
+### 5. MongoDBの単独起動と初期化
+設定更新が完了したら、MongoDBコンテナを単独起動します。  
+```
+$ docker compose up -d vantiq_edge_mongo
+```
+コンテナ起動完了後、初期化処理が完了したか確認するために以下のコマンドを実行します。  
+```
+$ docker exec vantiq_edge_mongo mongosh ars02 -u ars -p ars --quiet --eval 'db.runCommand({ping:1})'
+```
+`{ ok: 1 }`が返却されれば、初期化処理が正常に完了しています。  
+
+### 6. MongoDBのリストア
+ホスト環境に移動しておいたMongoDBダンプファイルをコンテナ上にコピーします。  
+```
+$ docker cp ./ars02.archive.gz vantiq_edge_mongo:/tmp/ars02.archive.gz
+```
+ダンプファイルのコピー完了後、以下のコマンドを実行し、MongoDBのデータをリストアします。  
+```
+$ docker exec vantiq_edge_mongo mongorestore -u root -p ars --authenticationDatabase admin --gzip --archive=/tmp/ars02.archive.gz
+```
+
+### 7. Vantiq Edgeスタックの起動と動作確認
+Vantiq Edge関連コンテナを全て起動します。  
+```
+$ docker compose up -d
+```
+Vantiq Edgeサーバーのログやアプリの動作を確認し、正常に起動したこと、および期待されるデータが存在することを確認してください。  
+アップグレード後の正常動作を確認できたら、ホスト環境のダンプファイルや古いMongoDBボリュームは削除して問題ありません（`docker volume ls`でボリュームを特定し、`docker volume rm <name>`で削除してください）

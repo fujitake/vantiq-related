@@ -40,7 +40,7 @@ compose.yamlを配置するディレクトリにconfigディレクトリを作�
     └── public.pem
 ```
 
-ライセンスファイルを配置したconfigディレクトリ内にMongoDB認証情報ファイル（mongo-init.js）を作成し、以下の内容を記述します。
+ライセンスファイルを配置したconfigディレクトリ内にMongoDB初期設定スクリプトファイル（mongo-init.js）を作成し、以下の内容を記述します。
 
 ```
 db = db.getSiblingDB('ars02');
