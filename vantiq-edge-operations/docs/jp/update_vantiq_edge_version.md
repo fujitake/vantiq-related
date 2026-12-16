@@ -12,10 +12,11 @@ VantiqEdgeのインストールが完了していることが前提となりま�
 
 # マイナーバージョンアップ
 
-1. MongoDBのバックアップを取る。[MongoDBバックアップ手順](tips_vantiq_edge.md#mongodbをバックアップリストアしたい)  
-
 > **補足説明**  
-> 1.41→1.42バージョンアップ時には、MongoDBバックアップ後に、[追加手順](tips_vantiq_edge.md#vantiqedge-r142アップグレードの追加手順)を実施して下さい。
+> ・1.41→1.42バージョンアップ時には、MongoDBバックアップ後に、[追加手順](tips_vantiq_edge.md#vantiqedge-r142アップグレードの追加手順)を実施して下さい。  
+> ・1.44→1.45バージョンアップ時には、[追加手順](tips_vantiq_edge.md#vantiqedge-r145アップグレードの追加手順)を実施して下さい。  
+
+1. MongoDBのバックアップを取る。[MongoDBバックアップ手順](tips_vantiq_edge.md#mongodbをバックアップリストアしたい)  
 
 2. `componse.yaml` を開き、`vantiq_edge`の`image`のバージョンを編集する。  
 `vantiq_ai_assistant`、`vantiq_genai_flow_service`を構成している場合、これらのバージョンを`vantiq_edge`と同じバージョンを指定して下さい。  
